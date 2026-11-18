@@ -2,6 +2,8 @@
 
 A practical product-catalog checker that runs entirely in the browser. Built around catalog analysis, a field I work in.
 
+**[Open the live app](https://catalog-clinic-paul-covalschi.kowalskipaulandrei.chatgpt.site/)**
+
 ## Run
 
 Open `dist/index.html` in a modern browser. No dependencies, API keys, account or build step. The hosted version serves the same file. Tests require Node.js 18 or newer:
@@ -41,3 +43,6 @@ To add a check, add an `add(...)` call in `audit` with a severity, explanation a
 ## Sharing the project
 
 The app includes a sample that works with one click, helpful search metadata and a totals-only share card. Share the actual demo with a specific question (for example, “Would this catch a problem in your product feed?”), and improve it using real feedback. These features make it easier to demonstrate, but do not guarantee views.
+
+
+Column mapping can be reopened with **Change column mapping** after analysis. Delimiter detection skips leading blank lines.

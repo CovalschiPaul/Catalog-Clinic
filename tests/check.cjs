@@ -20,4 +20,7 @@ test('CSV export escapes quotes and neutralizes formulas',()=>{const csv=C.csv([
 test('10,000-row catalog',()=>{const rows=Array.from({length:10000},(_,i)=>['SKU'+i,'Product '+i,'1','0','','']);assert.equal(C.audit(rows,map).score,100);});
 test('row limit',()=>assert.throws(()=>C.parseCSV('sku,title,price\n'+Array(10001).fill('x,Product,1').join('\n'))));
 test('HTML-sensitive strings remain raw data',()=>{const d=C.parseCSV('sku,title,price\nx,<img src=x onerror=alert(1)>,1');assert.ok(d.rows[0][1].includes('<img'));});
+test('semicolon header after blank lines',()=>{const d=C.parseCSV('\ufeff\r\n  \r\nsku;title;price\n001;Test;2');assert.equal(d.headers.length,3);assert.equal(d.rows[0][0],'001');});
+test('leading blanks preserve quoted multiline values',()=>{const d=C.parseCSV('\nsku,title,price\n001,"First\nSecond",2');assert.equal(d.rows[0][1],'First\nSecond');});
 console.log(passed+' checks passed');
+

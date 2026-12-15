@@ -1,0 +1,12 @@
+{
+  "name": "catalog-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser workflow tests for Catalog Clinic",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

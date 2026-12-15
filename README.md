@@ -6,10 +6,13 @@ A practical product-catalog checker that runs entirely in the browser. Built aro
 
 ## Run
 
-Open `dist/index.html` in a modern browser. No dependencies, API keys, account or build step. The hosted version serves the same file. Tests require Node.js 18 or newer:
+Open `dist/index.html` in a modern browser. No dependencies, API keys, account or build step. The hosted version serves the same file. Tests require Node.js 22 or newer:
 
 ```sh
 node tests/check.cjs
+npm install
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ## What works
